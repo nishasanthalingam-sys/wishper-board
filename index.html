@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhisperBoard</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f5f0ff;color:#30234b;
+ display:flex;justify-content:center;
+ align-items:center;min-height:100vh;padding:20px
+}
+.card{
+ background:white;width:100%;max-width:390px;
+ padding:30px 24px;border-radius:20px;
+ box-shadow:0 5px 25px #d9ccef
+}
+.logo{text-align:center;font-size:30px;font-weight:bold;color:#8052c9}
+.sub{text-align:center;color:#777;margin-bottom:25px}
+h2{text-align:center}
+input{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #ddd;border-radius:10px;font-size:15px
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ background:#8052c9;color:white;border:0;
+ border-radius:10px;font-size:16px;font-weight:bold
+}
+a{color:#8052c9;text-decoration:none;cursor:pointer}
+.links{text-align:center;margin-top:18px;font-size:14px}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">💜 WhisperBoard</div>
+<div class="sub">Your thoughts, your safe space.</div>
+
+<div id="login" class="page active">
+<h2>Welcome Back!</h2>
+<p class="sub">Login to continue</p>
+<input id="loginEmail" type="email" placeholder="Email Address">
+<input id="loginPass" type="password" placeholder="Password">
+<div class="links"><a onclick="show('forgot')">Forgot Password?</a></div>
+<button onclick="loginUser()">Login</button>
+<div class="links">Don't have an account?
+<a onclick="show('signup')">Sign Up</a></div>
+</div>
+
+<div id="signup" class="page">
+<h2>Create Account</h2>
+<p class="sub">Join our community</p>
+<input id="name" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email Address">
+<input id="pass" type="password" placeholder="Password">
+<input id="confirm" type="password" placeholder="Confirm Password">
+<button onclick="signupUser()">Sign Up</button>
+<div class="links">Already registered?
+<a onclick="show('login')">Login</a></div>
+</div>
+
+<div id="forgot" class="page">
+<h2>Forgot Password?</h2>
+<p class="sub">Enter your registered email address.</p>
+<input id="resetEmail" type="email" placeholder="Email Address">
+<button onclick="resetPassword()">Send Reset Link</button>
+<div class="links"><a onclick="show('login')">Back to Login</a></div>
+</div>
+
+<div id="home" class="page">
+<h2>Welcome to WhisperBoard 💜</h2>
+<p class="sub">Your voice matters. Share your thoughts!</p>
+<button onclick="show('login')">Logout</button>
+</div>
+</div>
+
+<script>
+function show(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+}
+function signupUser(){
+ let n=document.getElementById('name').value.trim();
+ let e=document.getElementById('email').value.trim();
+ let p=document.getElementById('pass').value;
+ let c=document.getElementById('confirm').value;
+ if(!n||!e||!p||!c){alert('Please fill all fields');return}
+ if(!e.includes('@')){alert('Enter a valid email');return}
+ if(p.length<6){alert('Password must be at least 6 characters');return}
+ if(p!==c){alert('Passwords do not match');return}
+ alert('Demo account created! Connect a secure backend for real registration.');
+ show('login');
+}
+function loginUser(){
+ alert('Login needs a secure account database. We will connect it in a later step.');
+}
+function resetPassword(){
+ let e=document.getElementById('resetEmail').value.trim();
+ if(!e||!e.includes('@')){alert('Enter a valid email');return}
+ alert('Password reset will work after connecting email and authentication services.');
+}
+</script>
+</body>
+</html>
