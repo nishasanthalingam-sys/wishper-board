@@ -8,22 +8,83 @@
     <h1>WHISPER BOARD</h1>
     <h2>CREATE ACCOUNT</h2>
 
-    <form>
+    <form id="signupForm">
       <label>Name</label>
-      <input type="text" placeholder="Enter your name" />
+      <input type="text" id="name" placeholder="Enter your name" required />
 
       <label>Email</label>
-      <input type="email" placeholder="Enter your email" />
+      <input type="email" id="email" placeholder="Enter your email" required />
 
       <label>Password</label>
-      <input type="password" placeholder="Create password" />
+      <input
+        type="password"
+        id="password"
+        placeholder="Create password"
+        minlength="8"
+        required
+      />
 
-      <button type="button">SIGN UP</button>
+      <button type="submit" id="signupButton">SIGN UP</button>
+
+      <p id="message"></p>
     </form>
 
     <p>
       Already have an account?
       <a href="index.html">Login</a>
     </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
+    <script>
+      const client = new Appwrite.Client();
+
+      client
+        .setEndpoint("https://sgp.cloud.appwrite.io/v1")
+        .setProject("6b27d90a00338bbd4b25");
+
+      const account = new Appwrite.Account(client);
+
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById("name").value;
+
+          const email = document.getElementById("email").value;
+
+          const password = document.getElementById("password").value;
+
+          const message = document.getElementById("message");
+
+          const button = document.getElementById("signupButton");
+
+          button.disabled = true;
+          message.textContent = "Creating your account...";
+
+          try {
+            await account.create({
+              userId: Appwrite.ID.unique(),
+              name: name,
+              email: email,
+              password: password,
+            });
+
+            await account.createEmailPasswordSession({
+              email: email,
+              password: password,
+            });
+
+            message.textContent = "Account created successfully!";
+
+            window.location.href = "home.html";
+          } catch (error) {
+            message.textContent = "Sign Up failed: " + error.message;
+
+            button.disabled = false;
+          }
+        });
+    </script>
   </body>
 </html>
