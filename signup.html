@@ -64,17 +64,9 @@
           message.textContent = "Creating your account...";
 
           try {
-            await account.create({
-              userId: Appwrite.ID.unique(),
-              name: name,
-              email: email,
-              password: password,
-            });
+            await account.create(Appwrite.ID.unique(), email, password, name);
 
-            await account.createEmailPasswordSession({
-              email: email,
-              password: password,
-            });
+            await account.createEmailPasswordSession(email, password);
 
             message.textContent = "Account created successfully!";
 
