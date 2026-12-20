@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Board - Home</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Whisper Board</div>
+      <nav class="top-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>MENU</h3>
+        <a class="active" href="home.html">⌂ Home</a>
+        <a href="explore.html">⌕ Explore</a>
+        <a href="create.html">＋ Create</a>
+        <a href="profile.html">♙ Profile</a>
+        <a href="settings.html">⚙ Settings</a>
+      </aside>
+
+      <main class="main">
+        <h1 class="welcome">Welcome!</h1>
+        <p class="subtitle">Your safe space to share thoughts anonymously.</p>
+
+        <section class="compose">
+          <h3>What's on your mind?</h3>
+          <textarea
+            id="whisperInput"
+            placeholder="Write your whisper here..."
+          ></textarea>
+          <button class="primary-btn" onclick="addPost()">Post</button>
+        </section>
+
+        <h2 class="section-title">Recent Whispers</h2>
+
+        <div id="postFeed">
+          <article class="post-card">
+            <div class="post-user">Anonymous User</div>
+            <p class="post-text">Small steps every day lead to big changes.</p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike(this)">
+                ♡ <span>Like</span>
+              </button>
+              <button class="action-btn" onclick="showComment(this)">
+                ◯ Comment
+              </button>
+            </div>
+            <div class="comment-box"></div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-user">Anonymous User</div>
+            <p class="post-text">A little kindness can make someone's day.</p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike(this)">
+                ♡ <span>Like</span>
+              </button>
+              <button class="action-btn" onclick="showComment(this)">
+                ◯ Comment
+              </button>
+            </div>
+            <div class="comment-box"></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

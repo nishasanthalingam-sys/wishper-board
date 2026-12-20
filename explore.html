@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Board - Explore</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Whisper Board</div>
+      <nav class="top-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>MENU</h3>
+        <a href="home.html">⌂ Home</a>
+        <a class="active" href="explore.html">⌕ Explore</a>
+        <a href="create.html">＋ Create</a>
+        <a href="profile.html">♙ Profile</a>
+        <a href="settings.html">⚙ Settings</a>
+      </aside>
+
+      <main class="main">
+        <h1 class="welcome">Explore Whispers</h1>
+        <p class="subtitle">
+          Discover thoughts, ideas and inspiration from the community.
+        </p>
+
+        <section class="compose">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search whispers..."
+            style="
+              width: 100%;
+              padding: 14px;
+              border: 1px solid #cbd8e8;
+              border-radius: 9px;
+            "
+            oninput="searchPosts()"
+          />
+        </section>
+
+        <h2 class="section-title">Discover Posts</h2>
+
+        <div id="exploreFeed">
+          <article class="post-card">
+            <div class="post-user">Anonymous User</div>
+            <p class="post-text">
+              Believe in yourself. Every small effort matters.
+            </p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike(this)">
+                ♡ Like
+              </button>
+              <button class="action-btn" onclick="showComment(this)">
+                ◯ Comment
+              </button>
+            </div>
+            <div class="comment-box"></div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-user">Anonymous User</div>
+            <p class="post-text">Your journey is unique. Take your own time.</p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike(this)">
+                ♡ Like
+              </button>
+              <button class="action-btn" onclick="showComment(this)">
+                ◯ Comment
+              </button>
+            </div>
+            <div class="comment-box"></div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-user">Anonymous User</div>
+            <p class="post-text">Never stop learning something new.</p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike(this)">
+                ♡ Like
+              </button>
+              <button class="action-btn" onclick="showComment(this)">
+                ◯ Comment
+              </button>
+            </div>
+            <div class="comment-box"></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadExplorePosts();
+        </script>
+      function searchPosts() {
+        const search = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        document.querySelectorAll("#exploreFeed .post-card").forEach((post) => {
+          post.style.display = post.innerText.toLowerCase().includes(search)
+            ? "block"
+            : "none";
+        });
+      }
+    </>
+  </body>
+</html>

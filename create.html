@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Board - Create Post</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Whisper Board</div>
+      <nav class="top-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>MENU</h3>
+        <a href="home.html">⌂ Home</a>
+        <a href="explore.html">⌕ Explore</a>
+        <a class="active" href="create.html">＋ Create</a>
+        <a href="profile.html">♙ Profile</a>
+        <a href="settings.html">⚙ Settings</a>
+      </aside>
+
+      <main class="main">
+        <h1 class="welcome">Create a Whisper</h1>
+        <p class="subtitle">Share your thoughts freely and anonymously.</p>
+
+        <section class="compose">
+          <h3>What's on your mind?</h3>
+
+          <textarea
+            id="postContent"
+            placeholder="Write your thoughts here..."
+          ></textarea>
+
+          <p id="characterCount">0 / 500 characters</p>
+
+          <button class="primary-btn" onclick="publishPost()">
+            Publish Whisper
+          </button>
+        </section>
+
+        <div id="successMessage"></div>
+      </main>
+    </div>
+
+    <script>
+      const postContent = document.getElementById("postContent");
+
+      postContent.addEventListener("input", function () {
+        document.getElementById("characterCount").textContent =
+          postContent.value.length + " / 500 characters";
+      });
+
+      function publishPost() {
+        const message = postContent.value.trim();
+        const success = document.getElementById("successMessage");
+
+        if (message === "") {
+          alert("Please write something first!");
+          return;
+        }
+
+        if (message.length > 500) {
+          alert("Your whisper must be 500 characters or less.");
+          return;
+        }
+
+        const posts = JSON.parse(localStorage.getItem("whispers") || "[]");
+        posts.unshift(message);
+        localStorage.setItem("whispers", JSON.stringify(posts));
+
+        success.textContent = "Your whisper has been published successfully!";
+        success.style.color = "green";
+
+        postContent.value = "";
+        document.getElementById("characterCount").textContent =
+          "0 / 500 characters";
+      }
+    </script>
+  </body>
+</html>

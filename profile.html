@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Board - Profile</title>
+    <link rel="stylesheet" href="home.css" />
+    <style>
+      .profile-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 3px 12px #dfe7f2;
+      }
+
+      .avatar {
+        width: 90px;
+        height: 90px;
+        margin: auto;
+        border-radius: 50%;
+        background: #1769cf;
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 38px;
+      }
+
+      .profile-name {
+        margin-bottom: 5px;
+      }
+
+      .profile-bio {
+        color: #718096;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 45px;
+        margin: 25px 0;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 22px;
+        color: #1769cf;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 12px;
+        margin: 25px 0;
+      }
+
+      .tab {
+        background: white;
+        border: 1px solid #1769cf;
+        color: #1769cf;
+        padding: 12px 22px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .tab.active {
+        background: #1769cf;
+        color: white;
+      }
+
+      .profile-content {
+        display: none;
+      }
+
+      .profile-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Whisper Board</div>
+      <nav class="top-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>MENU</h3>
+        <a href="home.html">⌂ Home</a>
+        <a href="explore.html">⌕ Explore</a>
+        <a href="create.html">＋ Create</a>
+        <a class="active" href="profile.html">♙ Profile</a>
+        <a href="settings.html">⚙ Settings</a>
+      </aside>
+
+      <main class="main">
+        <section class="profile-card">
+          <div class="avatar">A</div>
+
+          <h2 class="profile-name">Anonymous User</h2>
+          <p class="profile-bio">Sharing thoughts, spreading positivity.</p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong id="postCount">0</strong>
+              Posts
+            </div>
+            <div class="stat">
+              <strong id="likeCount">0</strong>
+              Likes
+            </div>
+            <div class="stat">
+              <strong id="commentCount">0</strong>
+              Comments
+            </div>
+          </div>
+
+          <a href="settings.html">
+            <button class="primary-btn">Edit Profile</button>
+          </a>
+        </section>
+
+        <div class="tabs">
+          <button class="tab active" onclick="showTab('posts', this)">
+            Posts
+          </button>
+          <button class="tab" onclick="showTab('likes', this)">Likes</button>
+          <button class="tab" onclick="showTab('comments', this)">
+            Comments
+          </button>
+        </div>
+
+        <section id="posts" class="profile-content active">
+          <h2>My Posts</h2>
+          <div id="myPosts"></div>
+        </section>
+
+        <section id="likes" class="profile-content">
+          <h2>My Likes</h2>
+          <p>Your liked posts will appear here.</p>
+        </section>
+
+        <section id="comments" class="profile-content">
+          <h2>My Comments</h2>
+          <p>Your comments will appear here.</p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function showTab(tabName, button) {
+        document.querySelectorAll(".profile-content").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.getElementById(tabName).classList.add("active");
+        button.classList.add("active");
+      }
+
+      function loadProfile() {
+        const posts = JSON.parse(localStorage.getItem("whispers") || "[]");
+
+        document.getElementById("postCount").textContent = posts.length;
+
+        const myPosts = document.getElementById("myPosts");
+        myPosts.innerHTML = "";
+
+        posts.forEach((message) => {
+          const card = document.createElement("article");
+          card.className = "post-card";
+
+          const user = document.createElement("div");
+          user.className = "post-user";
+          user.textContent = "Anonymous User";
+
+          const text = document.createElement("p");
+          text.className = "post-text";
+          text.textContent = message;
+
+          card.append(user, text);
+          myPosts.appendChild(card);
+        });
+      }
+
+      loadProfile();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Board - Settings</title>
+    <link rel="stylesheet" href="home.css" />
+
+    <style>
+      .settings-card {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px #dfe7f2;
+      }
+
+      .settings-card h2 {
+        color: #1769cf;
+        margin-top: 0;
+      }
+
+      .settings-card label {
+        display: block;
+        margin: 15px 0 7px;
+        font-weight: bold;
+      }
+
+      .settings-card input,
+      .settings-card textarea,
+      .settings-card select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd8e8;
+        border-radius: 8px;
+        font: inherit;
+      }
+
+      .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #edf0f5;
+      }
+
+      .setting-row input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+      }
+
+      .settings-message {
+        color: green;
+        margin-top: 12px;
+      }
+
+      .logout-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="logo">Whisper Board</div>
+      <nav class="top-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>MENU</h3>
+        <a href="home.html">⌂ Home</a>
+        <a href="explore.html">⌕ Explore</a>
+        <a href="create.html">＋ Create</a>
+        <a href="profile.html">♙ Profile</a>
+        <a class="active" href="settings.html">⚙ Settings</a>
+      </aside>
+
+      <main class="main">
+        <h1 class="welcome">Settings</h1>
+        <p class="subtitle">Manage your account and preferences.</p>
+
+        <section class="settings-card">
+          <h2>Account Settings - Edit Profile</h2>
+
+          <label>Display Name</label>
+          <input
+            type="text"
+            id="displayName"
+            placeholder="Enter your display name"
+          />
+
+          <label>About Me</label>
+          <textarea
+            id="bio"
+            placeholder="Write something about yourself"
+          ></textarea>
+
+          <button class="primary-btn" onclick="saveProfile()">
+            Save Profile
+          </button>
+          <p id="profileMessage" class="settings-message"></p>
+        </section>
+
+        <section class="settings-card">
+          <h2>Change Password</h2>
+
+          <label>Current Password</label>
+          <input
+            type="password"
+            id="currentPassword"
+            placeholder="Enter current password"
+          />
+
+          <label>New Password</label>
+          <input
+            type="password"
+            id="newPassword"
+            placeholder="Enter new password"
+          />
+
+          <label>Confirm New Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm new password"
+          />
+
+          <button class="primary-btn" onclick="changePassword()">
+            Update Password
+          </button>
+
+          <p id="passwordMessage" class="settings-message"></p>
+        </section>
+
+        <section class="settings-card">
+          <h2>Privacy Settings</h2>
+
+          <div class="setting-row">
+            <span>Keep my posts anonymous</span>
+            <input type="checkbox" id="anonymous" checked />
+          </div>
+
+          <div class="setting-row">
+            <span>Allow comments on my posts</span>
+            <input type="checkbox" id="allowComments" checked />
+          </div>
+
+          <button class="primary-btn" onclick="savePreferences()">
+            Save Privacy
+          </button>
+        </section>
+
+        <section class="settings-card">
+          <h2>Notification Settings</h2>
+
+          <div class="setting-row">
+            <span>Like notifications</span>
+            <input type="checkbox" id="likeNotifications" checked />
+          </div>
+
+          <div class="setting-row">
+            <span>Comment notifications</span>
+            <input type="checkbox" id="commentNotifications" checked />
+          </div>
+
+          <button class="primary-btn" onclick="savePreferences()">
+            Save Notifications
+          </button>
+        </section>
+
+        <section class="settings-card">
+          <h2>Appearance</h2>
+
+          <label>Choose Theme</label>
+          <select id="theme">
+            <option value="light">Light Theme</option>
+            <option value="blue">Blue Theme</option>
+          </select>
+
+          <button class="primary-btn" onclick="savePreferences()">
+            Save Appearance
+          </button>
+        </section>
+
+        <section class="settings-card">
+          <h2>Help and Support</h2>
+          <p>Need help using Whisper Board?</p>
+          <p>Contact: support@whisperboard.example</p>
+        </section>
+
+        <section class="settings-card">
+          <h2>Logout</h2>
+          <p>Return to the login page.</p>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function saveProfile() {
+        const profile = {
+          name: document.getElementById("displayName").value,
+          bio: document.getElementById("bio").value,
+        };
+
+        localStorage.setItem("whisperProfile", JSON.stringify(profile));
+
+        document.getElementById("profileMessage").textContent =
+          "Profile details saved successfully!";
+      }
+
+      function changePassword() {
+        const current = document.getElementById("currentPassword").value;
+        const newPass = document.getElementById("newPassword").value;
+        const confirm = document.getElementById("confirmPassword").value;
+
+        const message = document.getElementById("passwordMessage");
+
+        if (!current || !newPass || !confirm) {
+          message.textContent = "Please fill in all password fields.";
+          message.style.color = "red";
+          return;
+        }
+
+        if (newPass.length < 8) {
+          message.textContent = "New password must have at least 8 characters.";
+          message.style.color = "red";
+          return;
+        }
+
+        if (newPass !== confirm) {
+          message.textContent = "New passwords do not match.";
+          message.style.color = "red";
+          return;
+        }
+
+        message.textContent =
+          "Password form validated. Connect authentication to update it.";
+        message.style.color = "green";
+      }
+
+      function savePreferences() {
+        const preferences = {
+          anonymous: document.getElementById("anonymous").checked,
+          comments: document.getElementById("allowComments").checked,
+          likes: document.getElementById("likeNotifications").checked,
+          notifications: document.getElementById("commentNotifications")
+            .checked,
+          theme: document.getElementById("theme").value,
+        };
+
+        localStorage.setItem("whisperPreferences", JSON.stringify(preferences));
+
+        alert("Your preferences have been saved!");
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          window.location.href = "index.html";
+        }
+      }
+
+      const savedProfile = JSON.parse(
+        localStorage.getItem("whisperProfile") || "null",
+      );
+
+      if (savedProfile) {
+        document.getElementById("displayName").value = savedProfile.name || "";
+        document.getElementById("bio").value = savedProfile.bio || "";
+      }
+    </script>
+  </body>
+</html>
