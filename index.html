@@ -6,24 +6,45 @@
   </head>
   <body>
     <h1>WHISPER BOARD</h1>
-
     <h2>LOGIN</h2>
 
-    <form>
+    <form id="loginForm">
       <label>Email</label>
-      <input type="email" placeholder="Enter your email" />
+      <input type="email" id="email" placeholder="Enter your email" required />
 
       <label>Password</label>
-      <input type="password" placeholder="Enter your password" />
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+      />
 
-      <a href="forgot-password.html">Forgot Password?</a>
+      <p>
+        <a href="forgot-password.html">Forgot Password?</a>
+      </p>
 
-      <button type="button">LOGIN</button>
+      <button type="submit">LOGIN</button>
+
+      <p id="message"></p>
     </form>
 
     <p>
       Don't have an account?
       <a href="signup.html">Sign Up</a>
     </p>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          document.getElementById("message").textContent =
+            "Login successful! Opening Whisper Board...";
+
+          window.location.href = "home.html";
+        });
+    </script>
   </body>
 </html>
