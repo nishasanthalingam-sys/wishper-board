@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Whisper Board</title>
+    <title>Whisper Board - Login</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -24,7 +24,7 @@
         <a href="forgot-password.html">Forgot Password?</a>
       </p>
 
-      <button type="submit">LOGIN</button>
+      <button type="submit" id="loginButton">LOGIN</button>
 
       <p id="message"></p>
     </form>
@@ -34,16 +34,47 @@
       <a href="signup.html">Sign Up</a>
     </p>
 
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
     <script>
+      const client = new Appwrite.Client();
+
+      client
+        .setEndpoint("https://sgp.cloud.appwrite.io/v1")
+        .setProject("6b27d90a00338bbd42b5");
+
+      const account = new Appwrite.Account(client);
+
       document
         .getElementById("loginForm")
-        .addEventListener("submit", function (event) {
+        .addEventListener("submit", async function (event) {
           event.preventDefault();
 
-          document.getElementById("message").textContent =
-            "Login successful! Opening Whisper Board...";
+          const email = document.getElementById("email").value;
 
-          window.location.href = "home.html";
+          const password = document.getElementById("password").value;
+
+          const message = document.getElementById("message");
+
+          const button = document.getElementById("loginButton");
+
+          button.disabled = true;
+          message.textContent = "Checking login...";
+
+          try {
+            await account.createEmailPasswordSession({
+              email: email,
+              password: password,
+            });
+
+            message.textContent = "Login successful!";
+
+            window.location.href = "home.html";
+          } catch (error) {
+            message.textContent = "Login failed: " + error.message;
+
+            button.disabled = false;
+          }
         });
     </script>
   </body>
